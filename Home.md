@@ -1,8 +1,10 @@
 Welcome to the go-cache wiki!
 
 ## Go-cache
-### describe the chosen project, what does the system do, where did you find it, why did you select it
-go-cache is an in-memory key:value store/cache similar to memcached that is suitable for applications running on a single machine. Its major advantage is that, being essentially a thread-safe map[string]interface{} with expiration times, it doesn't need to serialize or transmit its contents over the network.
+### Describe the chosen project, what does the system do, where did you find it, why did you select it
+Go-cache is an in-memory key:value store/cache similar to memcached that is suitable for applications running on a single machine. Its major advantage is that, being essentially a thread-safe map[string]interface{} with expiration times, it doesn't need to serialize or transmit its contents over the network [1].
+
+This project was found in Github Topics where several open source projects are hosted under various categories. We selected this project as we believed that there was a lot of potential and room for improvement when it comes to the functionality of the legacy system. There were also a lot of issues that were raised as minor bugs, feature enhancements and feedback in general that were not addressed for a while. By undertaking this project, we plan to add value to this system, first, by making it more usable and more importantly addressing any pressing feedback against the system.
 
 ## Memcached
 Memcached is a high performance multithreaded event-based key/value cache store intended to be used in a distributed system.
