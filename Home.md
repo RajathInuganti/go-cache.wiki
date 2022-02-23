@@ -22,7 +22,7 @@ This workflow has been configured such that it runs on a pull request & also aft
 
 ### GO Testing using `go test` framework.
 the go test framework uses the inbuilt go test *testing.T object to run tests against go code.
-The workflow is configured to run multiple tests at once using regex: `go test -timeout 30s -run $ -v cache`. "$" will match & run all tests that begin with `Test*`.
+The workflow is configured to run multiple tests at once using regex: `go test -timeout 30s -run $ -v cache`. "$" will match & run all tests that begin with "`Test*`".
 The test will be run using multiple go-versions on this package to test compatibility of other projects that run on different go-versions. This is achieved through matrix builds.
 There is not much use to running these tests on different OSs' (as part of a matrix build) as Go directly compiles to machine binary that can run on any platform.
 
