@@ -16,7 +16,7 @@ describe which changes you had to make to move it to GitHub CI, which challenges
 - branch protection
 
 challenges - build, failing tests and detaching self from fixing all
-how fix - timeline, requirements (on Kansan board)
+how fix - timeline, requirements (on Kanban board)
 
 ## CI workflows
 These are the workflows that use Github actions to enable CI before and after merging to main branch.
