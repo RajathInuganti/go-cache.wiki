@@ -11,25 +11,20 @@ This project was found in Github Topics where several open source projects are h
 In order to migrate the go-cache project to CI, there were a number of steps that were required:
 
 1. Create a build script
-2. Add at least 2 workflows
-3. Set up branch protection
+2. Add test workflow
+3. Add code smell and vulnerability scan workflow
+4. Set up branch protection
+5. Add wrapper main to make further enhancements
 
-### Challenges Encountered
+### Challenges during CI
+
+Not having a lot of experience with GO, the team knew this project could prove challenging. To mitigate the risk of not understnading the functionality, the team decided to read the documentation and learn the testing framework, data structures, etc. that might prove useful in the project.
 
 Being new territory, creating the build script required some trial and error for go-cache, especially without a main file.
 
-challenges - build, failing tests and detaching self from fixing all
+As explained below, the build for a go-package is not required, creating a wrapper main file or module for enhancement was the agreed upon solution.
 
-build script: without a main file, if its a package, compile with binary
-build: does with binary
-go docs: build with main
-go: 1.2 build not required, contents imported, package 
-suitable GitHub project.
-
-### Challenges Overcome
-
-how fix - timeline, requirements (on Kanban board)
-go knowledge, testing framework (testing.t in gtest), go test timeout learning, data structures, learning commands to run tests at the same time, printing the test information, no intuitiveness because we lose it with many languages
+Further, while working with the testing framework, `*testing.T` object was studied. Learning commands to run tests at the same time and printing detailed test information were among other challenges faced during the milestone.
 
 ## CI workflows
 
@@ -75,8 +70,8 @@ describe a log book of all work that team members performed on this project, inc
 | February 09, 2022   | Rajath set up Meeting 2 for Miletone 1: attended by Jay and Rajath. The members decided on go-cache as a preliminary project, to be reviewed by the instructor; and decided to review the documentation better to understand the project.      |
 | February 19, 2022   | Jay and Rajath conducted a meeting to work on the next steps. Rajath set up the github repository, whereas Jay created the Kanban style project board, added issues and other tasks to the board, and started the Repo Wiki for the Milestones.      |
 | February 22, 2022   | Rajath set up Meeting for Miletone 1: attended by Jay and Rajath. The members discussed the build scripts and workflows created by Rajath, reviewed by Jay. Jay enhanced the Wiki report and both the team members agreed on the challenges and steps taken to mitigate them that needed to be documented for the wiki.      |
-| February 23, 2022   | Rajath contributed to the wiki regarding the CI workflows. Jay further added content and went into detailed explanation of the workflow setup, Wiki formatting, and adding future Milestone preparation with Wiki pages. Jay added CI workflow section to the wiki with screenshots.     |
-| February 24, 2022   | Rajath reviewed the wiki. Jay submitted the assignment.    |
+| February 23, 2022   | Rajath contributed to the wiki regarding the CI workflows. Jay further added content and went into detailed explanation of the workflow setup, Wiki formatting, and adding future Milestone preparation with Wiki pages.     |
+| February 24, 2022   | Jay added CI workflow section to the wiki with screenshots. Rajath reviewed the wiki. Jay submitted the assignment.    |
 
 ## Appendix
 
