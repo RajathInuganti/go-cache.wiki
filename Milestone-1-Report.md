@@ -1,4 +1,4 @@
-## Go-cache
+# Go-cache
 
 Go-cache is an in-memory key:value store/cache similar to memcached that is suitable for applications running on a single machine. Its major advantage is that being essentially a thread-safe map[string]interface{} with expiration times, it doesn't need to serialize or transmit its contents over the network [1].
 
@@ -6,45 +6,56 @@ This project was found in Github Topics where several open source projects are h
 
 ## Migrating go-cache to CI
 
-describe which changes you had to make to move it to GitHub CI, which challenges did you encounter and how did you save these challenges.
+In order to migrate the go-cache project to CI, there were a number of steps that were required:
 
-- build script
-- add 2 workflows (test and vulnerability scanning)
-- branch protection
+1. Create a build script
+2. Add at least 2 workflows
+3. Set up branch protection
+
+### Challenges Encountered
+
+Being new territory, creating the build script required some trial and error for go-cache, especially without a main file.
 
 challenges - build, failing tests and detaching self from fixing all
-how fix - timeline, requirements (on Kanban board)
-go knowledge, testing framework (testing.t in gtest), go test timeout learning, data structures, learning commands to run tests at the same time, printing the test information, no intuitiveness because we lose it with many languages
+
 build script: without a main file, if its a package, compile with binary
 build: does with binary
 go docs: build with main
 go: 1.2 build not required, contents imported, package 
 suitable GitHub project.
 
+### Challenges Overcome
+
+how fix - timeline, requirements (on Kanban board)
+go knowledge, testing framework (testing.t in gtest), go test timeout learning, data structures, learning commands to run tests at the same time, printing the test information, no intuitiveness because we lose it with many languages
+
 ## CI workflows
 
-These are the workflows that use Github actions to enable CI before and after merging to main branch. We have setup only CVE scans and test runs as building a package into a binary is not required (and it is not how a package is used in Golang; refer to build section down below for more information). Instead, what should be the focus when it comes to a go package is that it should be thoroughly well tested. Furthermore, when a package is used by a project developed by an engineer/organization, security vulnerabilities that are potentially introduced through external software vendor/supply chain are certainly a concern. For this reason, we have set up a seperate workflow for that as indicated in the upcoming section.
+These are the workflows that use Github actions to enable CI before and after merging to main branch. We have setup only CVE scans and test runs as building a package into a binary is not required (and it is not how a package is used in Golang; refer to build section down below for more information). Instead, what should be the focus when it comes to a go package is thorough testing. Furthermore, when a package is used by a project developed by an engineer/organization, security vulnerabilities that are potentially introduced through external software vendor/supply chain are a concern. For this reason, we have set up a seperate workflow as indicated in the upcoming section.
 
 ### GO Vulnerability and code smells scanning
 
-Gosec, an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan itself is performed on Go's so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project. (JAY cont.)
+Gosec, an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan is performed on Go's so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project.
 
-This workflow has been configured such that it runs on a pull request & also after merging it. This workflow runs on ubuntu-latest and uses the checkout action and the aforementioned gosec action.
+This workflow has been configured such that it runs on a pull request &  after merging to main. It runs on ubuntu-latest and uses `actions/checkout@v2` is used to ensure our virtual machine has a copy of our codebase which will be used to run tests against. and the aforementioned gosec action.
 
-### GO Testing using `go test` framework.
+### GO Testing using `go test` framework
 
-the go test framework uses the inbuilt go test *testing.T object to run tests against go code.
-The workflow is configured to run multiple tests at once using regex: `go test -timeout 30s -run $ -v cache`. The "$" character will match & run all tests that begin with "`Test*`".
-The test will be run using multiple go-versions on this package to test compatibility of other projects that run on different go-versions. This is achieved through matrix builds.
-There is not much use to running these tests on different OSs' (as part of a matrix build) as Go directly compiles to machine binary that can run on any platform.
+The go test framework uses the inbuilt go test `*testing.T` object to run tests against go code.
+
+The test will be run using go-versions 1.15, 1.16 and 1.17 on this package to test compatibility of other projects that run on different go-versions. This is achieved through a matrix build. The correect node version is configured using `actions/setup-go@v2`.
+
+The workflow is configured to run multiple tests at once using regex: `go test -timeout 30s -run $ -v cache`. The "$" character will match & run all tests that begin with `Test*`.
+
+There is not much use to running these tests on different operating systems (as part of a matrix build) as Go directly compiles to machine binary that can run on any platform.
 
 ### Build
 
-The build for a Go package is not required as the package itself is imported. It was possible to use Go binaries as dependancies in Go 1.12 or earlier instead of including the source code from which the binary is generated by specifying the constraint: '//go:binary-only-package' as a comment. "go build" and other commands no longer support binary-only-packages. More info can be found at: [Binary-only-packages](https://pkg.go.dev/go/build#hdr-Binary_Only_Packages).
+The build for a Go package is not required as the package itself is imported. It was possible to use Go binaries as dependancies in Go 1.12 or earlier instead of including the source code from which the binary is generated by specifying the constraint: '//go:binary-only-package' as a comment. `go build` and other commands no longer support binary-only-packages. More info can be found at: [Binary-only-packages](https://pkg.go.dev/go/build#hdr-Binary_Only_Packages).
 
 ### Branch protection rules
 
-Branch protection rules have been enabled on the main branch. Merging now needs at least 1 approval and checks (testing on different go-versions) are made compulsory and are `required`. The security check remains optional.
+Branch protection rules have been enabled on the main branch. Merging now needs at least 1 approval and checks (testing on different go-versions) are made compulsory and are `required`. The security check, however, remains optional.
 
 ## CI Change Scenario
 
@@ -53,6 +64,17 @@ describe a sample scenario with screen shots that shows the CI workflows at work
 ## Team work log
 
 describe a log book of all work that team members performed on this project, including times and tasks performed.
+
+| Date      | Work Log |
+| :---        |    :----:   |
+| January 26, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings for the group of three (including Isaac)      |
+| February 01, 2022   | Rajath set up Meeting 1 for Miletone 1: attended by Isaac, Jay and Rajath. Jay listed the objectives and created preliminary deadlines, edited by Isaac.      |
+| February 05, 2022   | Isaac created a shared Google docs spreadsheet to brainstorm project ideas.      |
+| February 09, 2022   | Rajath set up Meeting 2 for Miletone 1: attended by Jay and Rajath. The members decided on go-cache as a preliminary project, to be reviewed by the instructor; and decided to review the documentation better to understand the project.      |
+| February 19, 2022   | Jay and Rajath conducted a meeting to work on the next steps. Rajath set up the github repository, whereas Jay created the Kanban style project board, added issues and other tasks to the board, and started the Repo Wiki for the Milestones.      |
+| February 22, 2022   | Rajath set up Meeting for Miletone 1: attended by Jay and Rajath. The members discussed the build scripts and workflows created by Rajath, reviewed by Jay. Jay enhanced the Wiki report and both the team members agreed on the challenges and steps taken to mitigate them that needed to be documented for the wiki.      |
+| February 23, 2022   | Rajath contributed to the wiki regarding the CI workflows. Jay further added content and went into detailed explanation of the workflow setup, Wiki formatting, and adding future Milestone preparation with Wiki pages. Jay added CI workflow section to the wiki with screenshots.     |
+| February 24, 2022   | Rajath reviewed the wiki. Jay submitted the assignment.    |
 
 ## Appendix
 
