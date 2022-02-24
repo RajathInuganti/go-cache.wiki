@@ -4,19 +4,25 @@ Welcome to the go-cache wiki!
 ### Describe the chosen project, what does the system do, where did you find it, why did you select it
 Go-cache is an in-memory key:value store/cache similar to memcached that is suitable for applications running on a single machine. Its major advantage is that, being essentially a thread-safe map[string]interface{} with expiration times, it doesn't need to serialize or transmit its contents over the network [1].
 
-This project was found in Github Topics where several open source projects are hosted under various categories. We selected this project as we believed that there was a lot of potential and room for improvement when it comes to the functionality of the legacy system. There were also a lot of issues that were raised as minor bugs, feature enhancements and feedback in general that were not addressed for a while. By undertaking this project, we plan to add value to this system, first, by making it more usable and more importantly addressing any pressing feedback against the system.
+This project was found in Github Topics where several open source projects are hosted under various categories. This project was selected on the basis of a lot of potential and room for improvement regarding the functionality of the legacy system. There were numerous issues raised as minor bugs, feature enhancements and feedback in general that were not addressed for a while. By undertaking this project, the team plans to add value to this system, first, by making it more usable, and more importantly addressing any pressing feedback against the system.
 
 ## Memcached
 Memcached is a high performance multithreaded event-based key/value cache store intended to be used in a distributed system.
 
 ## Migrating go-cache to CI
 describe which changes you had to make to move it to GitHub CI, which challenges did you encounter and how did you save these challenges.
+- build script
+- add 2 workflows (test and vulnerability scanning)
+- branch protection
+
+challenges - build, failing tests and detaching self from fixing all
+how fix - timeline, requirements (on Kansan board)
 
 ## CI workflows
 These are the workflows that use Github actions to enable CI before and after merging to main branch.
 
 ### GO Vulnerability and code smell scanning
-Gosec, which is an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan itself is performed on the so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project.
+Gosec, which is an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan itself is performed on Go's so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project. (JAY cont.)
 
 This workflow has been configured such that it runs on a pull request & also after merging it. This workflow runs on ubuntu-latest and uses the checkout action and the aforementioned gosec action.
 
