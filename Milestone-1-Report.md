@@ -60,8 +60,6 @@ describe a sample scenario with screen shots that shows the CI workflows at work
 
 ## Team work log
 
-describe a log book of all work that team members performed on this project, including times and tasks performed.
-
 | Date      | Work Log |
 | :---        |    :----:   |
 | January 26, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings for the group of three (including Isaac)      |
