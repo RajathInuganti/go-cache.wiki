@@ -19,9 +19,9 @@ challenges - build, failing tests and detaching self from fixing all
 how fix - timeline, requirements (on Kanban board)
 
 ## CI workflows
-These are the workflows that use Github actions to enable CI before and after merging to main branch.
+These are the workflows that use Github actions to enable CI before and after merging to main branch. We have setup only CVE scans and test runs as building a package into a binary is not required (and it is not how a package is used in Golang; refer to build section down below for more information). Instead, what should be the focus when it comes to a go package is that it should be thoroughly well tested. Furthermore, when a package is used by a project developed by an engineer/organization, security vulnerabilities are certainly a concern. For this reason, we have set up a seperate workflow for that as indicated in the upcoming section.
 
-### GO Vulnerability and code smell scanning
+### GO Vulnerability and code smells scanning
 Gosec, which is an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan itself is performed on Go's so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project. (JAY cont.)
 
 This workflow has been configured such that it runs on a pull request & also after merging it. This workflow runs on ubuntu-latest and uses the checkout action and the aforementioned gosec action.
