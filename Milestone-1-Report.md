@@ -14,7 +14,7 @@ In order to migrate the go-cache project to CI, there were a number of steps tha
 2. Add test workflow
 3. Add code smells and vulnerability scan workflow
 4. Set up branch protection
-5. Add an action to show an `approved label` whenever tests pass
+5. Add an action to show an `approved` label whenever tests pass
 
 ### Challenges during CI
 
