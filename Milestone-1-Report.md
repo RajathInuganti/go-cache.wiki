@@ -18,13 +18,15 @@ In order to migrate the go-cache project to CI, there were a number of steps tha
 
 ### Challenges during CI
 
-Not having a lot of experience with GO, the team knew this project could prove challenging. To mitigate the risk of not understnading the functionality, the team decided to read the documentation and learn the testing framework, data structures, etc. that might prove useful in the project.
+Not having a lot of experience with GO, the team knew this project could prove challenging. To mitigate the risk of not understanding the functionality, the team decided to read the documentation and learn the testing framework, data structures, etc. that might prove useful in the project.
 
 Being new territory, creating the build script required some trial and error for go-cache, especially without a main file.
 
-As explained below, the build for a go-package is not required, creating a wrapper main file or module for enhancement was the agreed upon solution.
+As explained below, the build for a go-package is not required, so some time was spent in trying to find how to build a standalone package until we figured out that binary-only-packages were not possible.
 
 Further, while working with the testing framework, `*testing.T` object was studied. Learning commands to run tests at the same time and printing detailed test information were among other challenges faced during the milestone.
+
+Lastly, we also had to find a project where we would be able to make changes in the future and which also has room for more improvement with issues we can work on in the given time frame.
 
 ## CI workflows
 
