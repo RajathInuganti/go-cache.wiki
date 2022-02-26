@@ -56,7 +56,9 @@ Branch protection rules have been enabled on the main branch. Merging now needs 
 
 ## CI Change Scenario
 
-describe a sample scenario with screen shots that shows the CI workflows at work
+This is an example that triggers all the checks (the Golang test builds, code smells and vulnerability scanning & the approved label creation). Screenshots have also been provided for this:
+
+
 
 ## Team work log
 
