@@ -58,7 +58,7 @@ Branch protection rules have been enabled on the main branch. Merging now needs 
 
 This is an example that triggers all the checks (the Golang test builds, code smells and vulnerability scanning & the approved label creation). Screenshots have also been provided for this:
 
-* [Actions list](screenshots/action_list.jpeg)
+* [Actions list](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/action_list.jpeg)
 * [Test runs on PR](screenshots/Test_runs_on_PR.jpeg)
 * [Code smells and Vulnerability scanning run](screenshots/code_smells_run.jpeg)
 * [Go test builds](screenshots/go_test_run.jpeg)
